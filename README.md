@@ -6,6 +6,7 @@ Evening workshop / PowerShell craft look: ink charcoal, copper accents, Fraunces
 
 ## Featured projects
 
+- [CS Learning Hub](https://github.com/joeymiles/cs-learning-hub) — Offline PKI and certificate lifecycle study app
 - [PSDocling](https://github.com/joeymiles/PSDocling) — PowerShell + Python Docling document conversion
 - [PSNeuron](https://github.com/joeymiles/PSNeuron) — Educational neural net in PowerShell
 - [PSCsvSQLiteORM](https://github.com/joeymiles/PSCsvSQLiteORM) — CSV → SQLite mini-ORM for Windows PowerShell 5.1
