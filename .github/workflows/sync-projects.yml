@@ -33,7 +33,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          git add synced.js assets/img/projects
+          git add assets/js/synced.js assets/img/projects
           if git diff --cached --quiet; then
             echo "Everything is already in sync."
             exit 0
