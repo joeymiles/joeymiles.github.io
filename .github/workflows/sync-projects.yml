@@ -1,10 +1,12 @@
 name: Sync project screenshots
 
 # Copies each project's README screenshot and license into this site.
-# Runs daily, and on demand from the Actions tab ("Run workflow").
+# Runs every six hours and whenever the site changes.
 on:
   schedule:
-    - cron: "17 9 * * *"
+    - cron: "17 */6 * * *"
+  push:
+    branches: [main]
   workflow_dispatch:
 
 permissions:

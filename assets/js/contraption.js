@@ -44,20 +44,21 @@
     {
       id: "l2",
       name: "2. Over the Wall",
-      goalText: "Get the ball over the wooden wall and into the bucket.",
+      goalText: "Bounce the ball over the wall, then catch it before it falls into the pit.",
       fixed: [
         { kind: "ramp", x1: 20, y1: 60, x2: 190, y2: 250 },
-        { kind: "platform", x: 0, y: 330, w: 420, h: 12 },
-        { kind: "wall", x: 336, y: 200, w: 14, h: 130 },
-        { kind: "platform", x: 420, y: 300, w: 190, h: 12 },
-        { kind: "wall", x: 604, y: 236, w: 10, h: 64 }
+        { kind: "platform", x: 0, y: 330, w: 354, h: 12 },
+        { kind: "wall", x: 340, y: 140, w: 14, h: 190 },
+        { kind: "platform", x: 500, y: 215, w: 120, h: 10 },
+        { kind: "platform", x: 520, y: 310, w: 90, h: 12 },
+        { kind: "wall", x: 604, y: 246, w: 10, h: 64 }
       ],
-      bucket: { x: 572, y: 300 },
+      bucket: { x: 557, y: 310 },
       balls: [{ type: "bouncy", x: 35, y: 30 }],
       inventory: { trampoline: 1, ramp: 1 },
       solution: [
-        { type: "trampoline", x: 236, y: 324, dir: 1 },
-        { type: "ramp", x: 475, y: 240, dir: 1, tilt: 1 }
+        { type: "trampoline", x: 250, y: 285, dir: 1 },
+        { type: "ramp", x: 463, y: 270, dir: 1, tilt: 1 }
       ]
     },
     {
@@ -71,7 +72,7 @@
       ],
       bucket: { x: 545, y: 190 },
       balls: [{ type: "bouncy", x: 150, y: 30 }],
-      inventory: { fan: 1, trampoline: 1, ramp: 1 },
+      inventory: { fan: 1, trampoline: 1 },
       solution: [
         { type: "trampoline", x: 150, y: 338, dir: 1 },
         { type: "fan", x: 60, y: 230, dir: 1 }
@@ -80,26 +81,55 @@
     {
       id: "l4",
       name: "4. Chain Reaction",
-      goalText: "Launch the bouncy ball onto the high shelf so it knocks the steel ball into the bucket.",
+      goalText: "Get the bouncy ball onto the high shelf so it knocks the steel ball into the bucket.",
+      goal: "steel",
       fixed: [
         { kind: "ramp", x1: 20, y1: 50, x2: 140, y2: 100 },
         { kind: "platform", x: 0, y: 344, w: 620, h: 16 },
-        { kind: "platform", x: 350, y: 222, w: 240, h: 12 },
-        { kind: "wall", x: 520, y: 236, w: 10, h: 108 },
+        { kind: "wall", x: 180, y: 0, w: 10, h: 180 },
+        { kind: "platform", x: 430, y: 160, w: 160, h: 12 },
+        { kind: "wall", x: 520, y: 172, w: 10, h: 172 },
         { kind: "wall", x: 604, y: 284, w: 10, h: 60 }
       ],
       bucket: { x: 562, y: 344 },
       balls: [
         { type: "bouncy", x: 35, y: 30 },
-        { type: "steel", x: 574, y: 210 }
+        { type: "steel", x: 574, y: 148 }
       ],
-      inventory: { trampoline: 1, ramp: 1, bumper: 1 },
-      solution: [{ type: "trampoline", x: 262, y: 338, dir: 1 }]
+      inventory: { trampoline: 1, ramp: 1 },
+      solution: [
+        { type: "ramp", x: 104, y: 208, dir: 1, tilt: 1 },
+        { type: "trampoline", x: 237, y: 318, dir: 1 }
+      ]
+    },
+    {
+      id: "l5",
+      name: "5. Domino Run",
+      goalText: "Fill the gap in the dominoes, then steer the steel ball back into the bucket.",
+      goal: "steel",
+      fixed: [
+        { kind: "ramp", x1: 20, y1: 50, x2: 170, y2: 170 },
+        { kind: "platform", x: 190, y: 200, w: 210, h: 12 },
+        { kind: "wall", x: 244, y: 126, w: 8, h: 30 },
+        { kind: "platform", x: 0, y: 344, w: 620, h: 16 }
+      ],
+      dominoes: [{ x: 230, y: 200 }, { x: 338, y: 200 }, { x: 364, y: 200 }],
+      bucket: { x: 442, y: 344 },
+      balls: [
+        { type: "bouncy", x: 35, y: 30 },
+        { type: "steel", x: 386, y: 188 }
+      ],
+      inventory: { domino: 2, ramp: 1 },
+      solution: [
+        { type: "domino", x: 266, y: 200, dir: 1 },
+        { type: "domino", x: 302, y: 200, dir: 1 },
+        { type: "ramp", x: 550, y: 275, dir: -1, tilt: 2 }
+      ]
     },
     {
       id: "sandbox",
-      name: "Sandbox",
-      goalText: "Unlimited parts. Build anything, or load the demo.",
+      name: "Sandbox (free build)",
+      goalText: "Unlimited parts and nothing to solve. Build anything, or load the demo.",
       fixed: [
         { kind: "platform", x: 0, y: 344, w: 620, h: 16 },
         { kind: "wall", x: 604, y: 284, w: 10, h: 60 }
@@ -195,8 +225,10 @@
     let nextId = 1;
     let selectedId = null;
     let armed = null;
+    let armedUsed = false; // the armed tool has already placed a part
     let running = false;
     let solved = false;
+    let caught = 0; // balls in the bucket, Sandbox only
     let simTime = 0;
     let showHint = false;
     let snapshot = null;
@@ -349,7 +381,9 @@
     }
 
     function updateStatus() {
-      stateEl.textContent = solved ? "Solved!" : running ? "Running… " + simTime.toFixed(1) + "s" : "Build mode";
+      stateEl.textContent = solved ? "Solved!"
+        : running ? "Running… " + simTime.toFixed(1) + "s" + (caught ? " · In the bucket: " + caught : "")
+        : "Build mode";
       root.dataset.running = running ? "1" : "0";
       root.dataset.solved = solved ? "1" : "0";
     }
@@ -645,7 +679,7 @@
         const bb = s.bucketBox;
         if (ball.x > bb.left + 2 && ball.x < bb.right - 2 && ball.y > bb.top - 4 && ball.y < bb.bottom) {
           ball.inGoal = true;
-          onSolved();
+          onBucket(ball);
         }
       });
 
@@ -681,9 +715,13 @@
       s.fans.forEach((f) => { f.spin += DT * 18; });
     }
 
-    function onSolved() {
-      if (solved) return;
-      solved = true;
+    function onBucket(ball) {
+      if (isSandbox()) { caught++; celebrate(); updateStatus(); return; }
+      if (level().goal && ball.type !== level().goal) return;
+      onSolved();
+    }
+
+    function celebrate() {
       sound.chime();
       if (!reducedMotion) {
         const b = sim.bucket;
@@ -699,13 +737,19 @@
           });
         }
       }
+    }
+
+    function onSolved() {
+      if (solved) return;
+      solved = true;
+      celebrate();
       setTimeout(() => {
         if (destroyed || !solved) return;
         solvedEl.classList.remove("hidden");
         const sub = solvedEl.querySelector('[data-cl="solved-sub"]');
-        sub.textContent = isSandbox() ? "The ball reached the bucket!" : level().name + " complete in " + simTime.toFixed(1) + "s";
-        const nextBtn = solvedEl.querySelector('[data-cl="next"]');
-        nextBtn.classList.toggle("hidden", levelIdx >= LEVELS.length - 1);
+        const last = LEVELS[levelIdx + 1].id === "sandbox";
+        sub.textContent = level().name + " complete in " + simTime.toFixed(1) + "s" + (last ? ". That was the last level!" : "");
+        solvedEl.querySelector('[data-cl="next"]').textContent = last ? "Open Sandbox" : "Next level";
       }, 450);
       updateStatus();
     }
@@ -717,13 +761,45 @@
       flashes = [];
     }
 
+    // A part dropped onto a waiting ball would push it away for free, so Play refuses that.
+    function touchesStartBall(p) {
+      return level().balls.some((b) => {
+        const r = BALL_TYPES[b.type].r;
+        if (p.type === "ramp") {
+          const s = rampSegment(p);
+          const c = closestOnSeg(b.x, b.y, s.x1, s.y1, s.x2, s.y2);
+          return Math.hypot(b.x - c.x, b.y - c.y) < r + s.half;
+        }
+        if (p.type === "trampoline") return Math.abs(b.x - p.x) < 32 + r && Math.abs(b.y - p.y) < 8 + r;
+        if (p.type === "domino") return Math.abs(b.x - p.x) < 5 + r && b.y > p.y - 38 - r && b.y < p.y + r;
+        return Math.hypot(b.x - p.x, b.y - p.y) < (p.type === "fan" ? 20 : 15) + r;
+      });
+    }
+
+    // Dominoes stand on whatever platform is close by.
+    function settle(p) {
+      if (p.type !== "domino") return;
+      const near = level().fixed.concat(fixedExtra).filter((f) =>
+        f.kind === "platform" && p.x >= f.x && p.x <= f.x + f.w && Math.abs(p.y - f.y) <= 45);
+      near.sort((a, b) => Math.abs(p.y - a.y) - Math.abs(p.y - b.y));
+      if (near.length) p.y = near[0].y;
+    }
+
     function startSim() {
       if (running) return;
       sound.unlock();
+      const blocker = parts.find(touchesStartBall);
+      if (blocker) {
+        selectedId = blocker.id;
+        draw();
+        stateEl.textContent = "Move the " + PART_INFO[blocker.type].short.toLowerCase() + " off the ball first.";
+        return;
+      }
       snapshot = JSON.stringify({ parts, fixedExtra });
       sim = buildSim();
       running = true;
       solved = false;
+      caught = 0;
       simTime = 0;
       selectedId = null;
       armed = null;
@@ -744,6 +820,7 @@
       }
       running = false;
       solved = false;
+      caught = 0;
       sim = null;
       simTime = 0;
       snapshot = null;
@@ -1072,7 +1149,7 @@
       if (!sol.length) return;
       c.save();
       c.globalAlpha = 0.5;
-      sol.forEach((sp) => {
+      sol.forEach((sp, i) => {
         drawPart(c, Object.assign({}, sp), 0, false);
         const bb = partBounds(sp);
         c.strokeStyle = "#1d4ed8";
@@ -1083,7 +1160,7 @@
         c.globalAlpha = 0.9;
         c.fillStyle = "#1d4ed8";
         c.font = "bold 11px sans-serif";
-        c.fillText("Hint: " + PART_INFO[sp.type].short, bb.x - 4, Math.max(11, bb.y - 9));
+        if (!i || sol[i - 1].type !== sp.type) c.fillText("Hint: " + PART_INFO[sp.type].short, bb.x - 4, Math.max(11, bb.y - 9));
         c.globalAlpha = 0.5;
       });
       c.restore();
@@ -1163,6 +1240,7 @@
       if (running) return null;
       if (remaining(type) <= 0) return null;
       const p = { id: nextId++, type, x: clamp(x, 14, W - 14), y: clamp(y, 14, H - 8), dir: 1, tilt: type === "ramp" ? 1 : 0 };
+      settle(p);
       parts.push(p);
       selectedId = p.id;
       if (remaining(type) <= 0) armed = null;
@@ -1212,6 +1290,7 @@
         return;
       }
       if (armed) {
+        armedUsed = true;
         placePart(armed, pt.x, pt.y);
         return;
       }
@@ -1228,7 +1307,11 @@
       p.y = clamp(pt.y + drag.dy, 10, H - 6);
       draw();
     });
-    canvas.addEventListener("pointerup", () => { drag = null; });
+    canvas.addEventListener("pointerup", () => {
+      const p = drag && parts.find((q) => q.id === drag.id);
+      drag = null;
+      if (p) { settle(p); draw(); }
+    });
     canvas.addEventListener("pointercancel", () => { drag = null; });
     canvas.addEventListener("contextmenu", (e) => e.preventDefault());
 
@@ -1273,7 +1356,8 @@
         draw();
         return;
       }
-      armed = armed === td.type ? null : td.type;
+      armed = armed === td.type && !armedUsed ? null : td.type;
+      armedUsed = false;
       renderTools();
     }
 
