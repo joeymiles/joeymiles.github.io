@@ -1,0 +1,9 @@
+{
+  "projects": [
+    { "id": "trafficwatch", "repo": "joeymiles/TrafficWatch", "screenshot": "docs/readme/demo.png" },
+    { "id": "cslearninghub", "repo": "joeymiles/cs-learning-hub", "screenshot": "docs/screenshot.png" },
+    { "id": "psdocling", "repo": "joeymiles/PSDocling", "screenshot": "app/docs/readme/demo.png" },
+    { "id": "psneuron", "repo": "joeymiles/PSNeuron", "screenshot": "docs/psneuron-gui.png" },
+    { "id": "pscsvsqliteorm", "repo": "joeymiles/PSCsvSQLiteORM", "screenshot": "docs/readme/demo.png" }
+  ]
+}

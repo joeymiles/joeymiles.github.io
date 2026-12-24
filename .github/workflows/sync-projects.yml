@@ -1,0 +1,51 @@
+name: Sync project screenshots
+
+# Copies each project's README screenshot and license into this site.
+# Runs daily, and on demand from the Actions tab ("Run workflow").
+on:
+  schedule:
+    - cron: "17 9 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: sync-projects
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - run: pip install "pillow>=10,<14"
+      - name: Sync
+        id: sync
+        continue-on-error: true
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python tools/sync_projects.py
+      - name: Commit changes and rebuild the site
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git add synced.js assets/img/projects
+          if git diff --cached --quiet; then
+            echo "Everything is already in sync."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Sync project screenshots"
+          git push
+          # A push made with the workflow token does not start a Pages build, so ask for one.
+          gh api -X POST "repos/${GITHUB_REPOSITORY}/pages/builds"
+      - name: Report anything that could not be synced
+        if: steps.sync.outcome == 'failure'
+        run: |
+          echo "::error::Some projects could not be synced. See the Sync step for which ones."
+          exit 1

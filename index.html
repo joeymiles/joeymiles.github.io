@@ -1,268 +1,246 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-mode="dark" data-accent="crimson" data-fx="lite">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Joey Miles — Builder of helpful solutions</title>
-  <meta name="description" content="Public portfolio of Joey Miles: practical automation and tools you can actually run — CS Learning Hub, TrafficWatch, PSDocling, PSNeuron, PSCsvSQLiteORM.">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Miles OS 1.0 — Joey Miles</title>
+  <meta name="description" content="Joey Miles builds practical automation and tools you can run yourself: TrafficWatch, CS Learning Hub, PSDocling, PSNeuron, and PSCsvSQLiteORM.">
   <link rel="canonical" href="https://joeymiles.github.io/">
-  <meta name="theme-color" content="#0c0f14">
+  <meta name="theme-color" content="#0f1013">
   <link rel="icon" href="assets/img/favicon.ico" sizes="any">
   <link rel="icon" type="image/png" href="assets/img/favicon.png">
   <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://joeymiles.github.io/">
-  <meta property="og:title" content="Joey Miles — Builder of helpful solutions">
-  <meta property="og:description" content="Practical automation and tools you can actually run. Document pipelines, data tools, and teaching demos.">
+  <meta property="og:title" content="Miles OS 1.0 — Joey Miles">
+  <meta property="og:description" content="Tinkering with ideas, making useful, interesting things. Explore my projects, sites, and a playable game.">
   <meta property="og:image" content="https://joeymiles.github.io/assets/img/og.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Joey Miles — Builder of helpful solutions">
-  <meta name="twitter:description" content="Practical automation and tools you can actually run.">
+  <meta name="twitter:title" content="Miles OS 1.0 — Joey Miles">
+  <meta name="twitter:description" content="Tinkering with ideas, making useful, interesting things. Explore my projects, sites, and a playable game.">
   <meta name="twitter:image" content="https://joeymiles.github.io/assets/img/og.png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="assets/css/site.css">
+  <script>
+    /* Apply saved preferences before first paint (no flash). */
+    (function () {
+      try {
+        var s = JSON.parse(localStorage.getItem("miles-os-1-settings") || "{}") || {};
+        var root = document.documentElement;
+        var mode = ["dark", "light", "auto"].indexOf(s.mode) >= 0 ? s.mode : "dark";
+        var resolved = mode === "auto" ? (window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark") : mode;
+        root.setAttribute("data-mode", resolved);
+        root.setAttribute("data-mode-pref", mode);
+        if (["crimson", "steel", "amber", "teal", "mono"].indexOf(s.accent) >= 0) root.setAttribute("data-accent", s.accent);
+        if (["off", "lite", "full"].indexOf(s.fx) >= 0) root.setAttribute("data-fx", s.fx);
+        if (s.reduceMotion === true) root.setAttribute("data-motion", "reduced");
+        /* Boot screen plays once per browser session; hide it before paint after that. */
+        if (sessionStorage.getItem("miles-os-booted") !== "1") root.classList.add("booting");
+      } catch (e) { document.documentElement.classList.add("booting"); }
+    })();
+  </script>
+  <link rel="stylesheet" href="styles.css?v=4">
+  <noscript><style>.bios-screen, .device { display: none !important; } html, body { height: auto; overflow: auto; }</style></noscript>
 </head>
 <body>
-  <header class="site-header">
-    <div class="wrap header-inner">
-      <a class="brand" href="/">
-        <span class="brand-mark" aria-hidden="true">JM</span>
-        <span>Joey Miles</span>
-      </a>
-      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" id="nav-toggle">Menu</button>
-      <nav class="nav" id="site-nav" aria-label="Primary">
-        <a href="#projects">Projects</a>
-        <a href="#about">About</a>
-        <a href="#connect">Connect</a>
-        <a href="https://github.com/joeymiles" rel="noopener noreferrer">GitHub</a>
-      </nav>
-    </div>
-  </header>
+  <a class="skip-link" href="#viewport">Skip to workspace</a>
 
-  <main>
-    <section class="hero" aria-labelledby="hero-title">
-      <div class="wrap hero-grid">
-        <div>
-          <h1 id="hero-title">Joey Miles</h1>
-          <p class="tagline">Builder of helpful solutions — practical automation and tools you can actually run.</p>
-          <div class="cta-row">
-            <a class="btn btn-primary" href="#projects">View projects</a>
-            <a class="btn btn-ghost" href="https://github.com/joeymiles" rel="noopener noreferrer">GitHub</a>
+  <!-- Shown when JavaScript is off -->
+  <noscript>
+    <div class="noscript-fallback">
+      <h1>Joey Miles</h1>
+      <p>Tinkering with ideas, making useful, interesting things. Sharing information and cool stuff.</p>
+      <p>I build the missing piece when something should work and doesn't. Quiet craft, real systems, shipped.</p>
+      <h2>Open-source projects</h2>
+      <ul>
+        <li><a href="https://github.com/joeymiles/TrafficWatch">TrafficWatch</a> — A live 3D globe of your computer's network connections (Python).</li>
+        <li><a href="https://github.com/joeymiles/cs-learning-hub">CS Learning Hub</a> — Study app for certificates, PKI, SSH keys, and post-quantum cryptography (<a href="https://joeymiles.github.io/cs-learning-hub/">open the app</a>).</li>
+        <li><a href="https://github.com/joeymiles/PSDocling">PSDocling</a> — Document conversion on your own computer, built on Docling (PowerShell and Python).</li>
+        <li><a href="https://github.com/joeymiles/PSNeuron">PSNeuron</a> — A small neural network you can watch learn (PowerShell).</li>
+        <li><a href="https://github.com/joeymiles/PSCsvSQLiteORM">PSCsvSQLiteORM</a> — Load CSV files into SQLite and query them as objects (PowerShell).</li>
+      </ul>
+      <h2>Websites and services</h2>
+      <ul>
+        <li><a href="https://npreq.com/">NPReq</a></li>
+        <li><a href="https://github.com/Miles-Medical-Service/npreq-mcp">NPReq MCP Server</a></li>
+        <li><a href="https://cemetracker.com/">CeMe Tracker</a></li>
+        <li><a href="https://cemetracker.com/state-data-hub">State Data Search</a></li>
+        <li><a href="https://milesmedicalservices.com/">Miles Medical Services</a></li>
+        <li><a href="https://milestechnologyservices.com/">Miles Technology Services</a></li>
+      </ul>
+      <h2>Contact</h2>
+      <ul>
+        <li><a href="mailto:support@milestechnologyservices.com">support@milestechnologyservices.com</a></li>
+        <li><a href="https://github.com/joeymiles">GitHub</a></li>
+        <li><a href="https://www.linkedin.com/in/joey-miles-07ba6326">LinkedIn</a></li>
+      </ul>
+      <p><a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a></p>
+    </div>
+  </noscript>
+
+  <!-- 1. BIOS Boot Splash -->
+  <section id="bios-screen" class="bios-screen" role="dialog" aria-modal="true" aria-label="Miles BIOS v1.0 boot screen">
+    <div class="bios-frame">
+      <header class="bios-header">
+        <div class="bios-title-row">
+          <span class="bios-badge">MILES BIOS v1.0</span>
+          <span class="bios-meta">OS-01</span>
+        </div>
+        <div class="bios-sub">Joey Miles · Practical automation and tools you can run</div>
+      </header>
+
+      <div class="bios-main">
+        <div class="bios-logo-wrap" aria-hidden="true">
+          <div id="bios-logo" class="emblem"></div>
+        </div>
+
+        <div class="bios-post-pane">
+          <div class="bios-post-heading">POWER-ON SELF TEST</div>
+          <ul id="bios-post-list" class="bios-post-list"></ul>
+
+          <div class="bios-progress-wrap">
+            <div class="bios-progress-label">
+              <span id="bios-status-text">Initializing Miles OS 1.0...</span>
+              <span id="bios-pct">0%</span>
+            </div>
+            <div class="bios-progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="bios-progressbar">
+              <div id="bios-progress-fill" class="bios-progress-fill"></div>
+            </div>
+          </div>
+
+          <div class="bios-actions">
+            <button type="button" id="bios-skip-btn" class="bios-skip-btn">Skip</button>
+            <span class="bios-hint">Press any key or tap anywhere</span>
           </div>
         </div>
       </div>
-    </section>
 
-    <section id="projects" aria-labelledby="projects-title">
-      <div class="wrap">
-        <div class="section-head">
-          <span class="section-kicker">On the bench</span>
-          <h2 id="projects-title">Projects</h2>
-          <p>Open-source work you can clone and run.</p>
+      <footer class="bios-footer">
+        <span>© Joey Miles</span>
+        <span>Runs in your browser. No account needed.</span>
+      </footer>
+    </div>
+  </section>
+
+  <!-- 2. Hardware-framed OS -->
+  <div class="device" id="device">
+    <div class="screen" id="screen">
+      <header class="topbar" role="banner">
+        <a class="brand" href="#home" data-nav="home" aria-label="Miles OS 1.0 — go to home">
+          <span class="brand-mark" aria-hidden="true">M</span>
+          <span class="brand-name">MILES OS <span class="brand-ver">1.0</span></span>
+        </a>
+        <span class="topbar-sep" aria-hidden="true">/</span>
+        <span class="topbar-path" id="topbar-path" aria-live="polite">~/home</span>
+        <div class="topbar-right">
+          <span class="loop-indicator" id="loop-indicator" aria-label="Loop: build, test, ship">
+            <i class="loop-pip" data-pip="0" aria-hidden="true"></i><span class="loop-word" data-loop="0">build</span><span class="loop-arrow" aria-hidden="true">→</span><i class="loop-pip" data-pip="1" aria-hidden="true"></i><span class="loop-word" data-loop="1">test</span><span class="loop-arrow" aria-hidden="true">→</span><i class="loop-pip" data-pip="2" aria-hidden="true"></i><span class="loop-word" data-loop="2">ship</span><span class="loop-cycle" aria-hidden="true">↺</span>
+          </span>
+          <time class="topbar-clock" id="topbar-clock" aria-label="Local time">--:--</time>
+          <button type="button" class="settings-btn" id="settings-btn" aria-expanded="false" aria-controls="settings-drawer">
+            <span class="settings-btn-label">Settings</span> <span class="settings-caret" aria-hidden="true">▾</span>
+          </button>
         </div>
-        <div class="project-grid">
+      </header>
 
+      <main class="viewport" id="viewport" tabindex="-1"></main>
 
-          <article class="project-card craft-py" id="cslearninghub">
-            <div class="project-meta">
-              <span class="badge badge-lang">Python</span>
-              <span class="badge badge-lang">TypeScript</span>
-              <span class="badge badge-license">MIT</span>
-              <a class="star-badge" href="https://github.com/joeymiles/cs-learning-hub" rel="noopener noreferrer">
-                <img src="https://img.shields.io/github/stars/joeymiles/cs-learning-hub?style=flat&amp;color=c9854a&amp;labelColor=161b24&amp;cacheSeconds=3600" alt="GitHub stars for CS Learning Hub" width="88" height="20" loading="lazy">
-              </a>
-            </div>
-            <a class="project-shot" href="https://github.com/joeymiles/cs-learning-hub" rel="noopener noreferrer">
-              <img src="assets/img/cslearninghub-demo.png" alt="CS Learning Hub home screen with lesson levels in the sidebar, the mind map entry and quiz practice tiles" width="1200" height="675" loading="lazy">
-            </a>
-            <h3><a href="https://github.com/joeymiles/cs-learning-hub" rel="noopener noreferrer">CS Learning Hub</a></h3>
-            <p>Study app, online or offline, for cryptographic services: 20 animated lessons, a clickable mind map, and quizzes with spaced review. Use it in your browser, or run it locally on Windows with Python and Edge.</p>
-            <div class="project-links">
-              <a href="https://joeymiles.github.io/cs-learning-hub/">Open the app →</a>
-              <a href="https://github.com/joeymiles/cs-learning-hub" rel="noopener noreferrer">Repository →</a>
-            </div>
-          </article>
+      <div class="cmd-log" id="cmd-log" role="log" aria-live="polite" aria-label="Command output" hidden></div>
 
-          <article class="project-card craft-py" id="trafficwatch">
-            <div class="project-meta">
-              <span class="badge badge-lang">Python</span>
-              <span class="badge badge-license">MIT</span>
-              <a class="star-badge" href="https://github.com/joeymiles/TrafficWatch" rel="noopener noreferrer">
-                <img src="https://img.shields.io/github/stars/joeymiles/TrafficWatch?style=flat&amp;color=c9854a&amp;labelColor=161b24&amp;cacheSeconds=3600" alt="GitHub stars for TrafficWatch" width="88" height="20" loading="lazy">
-              </a>
-            </div>
-            <a class="project-shot" href="https://github.com/joeymiles/TrafficWatch" rel="noopener noreferrer">
-              <img src="assets/img/trafficwatch-demo.png" alt="TrafficWatch desktop UI showing a 3D globe of live TCP and UDP connections" width="1200" height="675" loading="lazy">
-            </a>
-            <h3><a href="https://github.com/joeymiles/TrafficWatch" rel="noopener noreferrer">TrafficWatch</a></h3>
-            <p>Local-first 3D globe of your local PC/Laptop’s live TCP/UDP connections — metadata only, no packet capture, no telemetry.</p>
-            <p class="project-motto">local-first, metadata first — paranoid on purpose, pragmatic about it</p>
-            <div class="project-links">
-              <a href="https://github.com/joeymiles/TrafficWatch" rel="noopener noreferrer">Repository →</a>
-            </div>
-          </article>
-
-          <article class="project-card craft-ps" id="psdocling">
-            <div class="project-meta">
-              <span class="badge badge-lang">PowerShell</span>
-              <span class="badge badge-lang">Python</span>
-              <span class="badge badge-license">MIT</span>
-              <a class="star-badge" href="https://github.com/joeymiles/PSDocling" rel="noopener noreferrer">
-                <img src="https://img.shields.io/github/stars/joeymiles/PSDocling?style=flat&amp;color=c9854a&amp;labelColor=161b24&amp;cacheSeconds=3600" alt="GitHub stars for PSDocling" width="88" height="20" loading="lazy">
-              </a>
-            </div>
-            <a class="project-shot" href="https://github.com/joeymiles/PSDocling" rel="noopener noreferrer">
-              <img src="assets/img/psdocling-demo.png" alt="PSDocling web UI — upload queue and Ready demo documents (demo-data.csv) with export/enrichment options" width="1200" height="675" loading="lazy">
-            </a>
-            <h3><a href="https://github.com/joeymiles/PSDocling" rel="noopener noreferrer">PSDocling</a></h3>
-            <p>PowerShell + Python Docling document conversion with REST API, processor, and web UI.</p>
-            <div class="project-links">
-              <a href="https://github.com/joeymiles/PSDocling" rel="noopener noreferrer">Repository →</a>
-            </div>
-          </article>
-
-          <article class="project-card craft-ps" id="psneuron">
-            <div class="project-meta">
-              <span class="badge badge-lang">PowerShell</span>
-              <span class="badge badge-license">MIT</span>
-              <a class="star-badge" href="https://github.com/joeymiles/PSNeuron" rel="noopener noreferrer">
-                <img src="https://img.shields.io/github/stars/joeymiles/PSNeuron?style=flat&amp;color=c9854a&amp;labelColor=161b24&amp;cacheSeconds=3600" alt="GitHub stars for PSNeuron" width="88" height="20" loading="lazy">
-              </a>
-            </div>
-            <a class="project-shot" href="https://github.com/joeymiles/PSNeuron" rel="noopener noreferrer">
-              <img src="assets/img/psneuron-demo.png" alt="PSNeuron WinForms teaching GUI showing a feed-forward network diagram, loss chart, and training controls for the XOR demo" width="1200" height="624" loading="lazy">
-            </a>
-            <h3><a href="https://github.com/joeymiles/PSNeuron" rel="noopener noreferrer">PSNeuron</a></h3>
-            <p>Educational feed-forward neural net in PowerShell with a WinForms teaching GUI — walk inputs, weights, and loss.</p>
-            <div class="project-links">
-              <a href="https://github.com/joeymiles/PSNeuron" rel="noopener noreferrer">Repository →</a>
-            </div>
-          </article>
-
-          <article class="project-card craft-ps" id="pscsvsqliteorm">
-            <div class="project-meta">
-              <span class="badge badge-lang">PowerShell</span>
-              <span class="badge badge-license">GPL-2.0</span>
-              <a class="star-badge" href="https://github.com/joeymiles/PSCsvSQLiteORM" rel="noopener noreferrer">
-                <img src="https://img.shields.io/github/stars/joeymiles/PSCsvSQLiteORM?style=flat&amp;color=c9854a&amp;labelColor=161b24&amp;cacheSeconds=3600" alt="GitHub stars for PSCsvSQLiteORM" width="88" height="20" loading="lazy">
-              </a>
-            </div>
-            <a class="project-shot" href="https://github.com/joeymiles/PSCsvSQLiteORM" rel="noopener noreferrer">
-              <img src="assets/img/pscsvsqliteorm-demo.png" alt="PowerShell CLI demo of PSCsvSQLiteORM — CSV import, relationship discovery, and join query on C:\demo\orm" width="1200" height="675" loading="lazy">
-            </a>
-            <h3><a href="https://github.com/joeymiles/PSCsvSQLiteORM" rel="noopener noreferrer">PSCsvSQLiteORM</a></h3>
-            <p>CSV → SQLite mini-ORM for Windows PowerShell 5.1 — catalog, relationships, joins, upserts, and migrations.</p>
-            <div class="project-links">
-              <a href="https://github.com/joeymiles/PSCsvSQLiteORM" rel="noopener noreferrer">Repository →</a>
-            </div>
-          </article>
-
-        </div>
-      </div>
-    </section>
-
-    <section id="about" aria-labelledby="about-title">
-      <div class="wrap">
-        <div class="section-head">
-          <span class="section-kicker">Workshop notes</span>
-          <h2 id="about-title">About</h2>
-        </div>
-        <div class="about-card">
-          <p>I build the missing piece when something should work and doesn’t. Quiet craft, real systems, shipped.</p>
-        </div>
-      </div>
-    </section>
-
-    <section id="connect" aria-labelledby="connect-title">
-      <div class="wrap">
-        <div class="section-head">
-          <span class="section-kicker">Elsewhere</span>
-          <h2 id="connect-title">Connect</h2>
-          <p>Sites and code — no forms, just links.</p>
-        </div>
-        <ul class="connect-list">
-          <li>
-            <a href="https://cemetracker.com/state-data-hub" rel="noopener noreferrer">
-              <span>State Data Search</span>
-              <span class="host">cemetracker.com/state-data-hub</span>
-            </a>
-          </li>
-          <li>
-            <a href="https://npreq.com/" rel="noopener noreferrer">
-              <span>NPReq</span>
-              <span class="host">npreq.com</span>
-            </a>
-          </li>
-          <li>
-            <a href="https://github.com/Miles-Medical-Service/npreq-mcp" rel="noopener noreferrer">
-              <span>NPReq MCP server</span>
-              <span class="host">github.com/Miles-Medical-Service/npreq-mcp</span>
-            </a>
-          </li>
-          <li>
-            <a href="https://buy.polar.sh/polar_cl_Ki3BACR0WwL9e94n3hDAnAPtzLvNxvq7cWGpf1i6llK" rel="noopener noreferrer" target="_blank">
-              <span>CeMe Tracker app</span>
-              <span class="host">buy.polar.sh</span>
-            </a>
-          </li>
-          <li>
-            <a href="https://milesmedicalservices.com" rel="noopener noreferrer">
-              <span>Miles Medical Services</span>
-              <span class="host">milesmedicalservices.com</span>
-            </a>
-          </li>
-          <li>
-            <a href="https://milestechnologyservices.com" rel="noopener noreferrer">
-              <span>Miles Technology Services</span>
-              <span class="host">milestechnologyservices.com</span>
-            </a>
-          </li>
-          <li>
-            <a href="https://github.com/joeymiles" rel="noopener noreferrer">
-              <span>GitHub</span>
-              <span class="host">github.com/joeymiles</span>
-            </a>
-          </li>
-        </ul>
-      </div>
-    </section>
-  </main>
-
-  <footer class="site-footer">
-    <div class="wrap footer-inner">
-      <p>© Joey Miles · Built for GitHub Pages</p>
-      <div class="footer-links">
-        <a href="/privacy.html">Privacy</a>
-        <a href="/terms.html">Terms</a>
-        <a href="https://github.com/joeymiles/joeymiles.github.io" rel="noopener noreferrer">Source</a>
+      <div class="dock">
+        <nav class="dock-pills" id="dock-pills" aria-label="Sections">
+          <button type="button" class="pill" data-nav="projects"><b>1</b> projects</button>
+          <button type="button" class="pill" data-nav="websites"><b>2</b> websites</button>
+          <button type="button" class="pill" data-nav="games"><b>3</b> games</button>
+          <button type="button" class="pill" data-nav="about"><b>4</b> about</button>
+          <button type="button" class="pill" data-nav="resume"><b>5</b> resume</button>
+          <button type="button" class="pill" data-nav="contact"><b>6</b> contact</button>
+          <button type="button" class="pill pill-help" data-cmd="help"><b>?</b> help</button>
+        </nav>
+        <form class="dock-form" id="dock-form" autocomplete="off">
+          <label class="dock-prompt" for="cmd-input" id="dock-prompt">guest@miles-os <span id="dock-path">~/home</span> $</label>
+          <input class="dock-input" id="cmd-input" type="text" spellcheck="false" autocapitalize="off" aria-label="Command input. Type help for commands. Press slash to focus." placeholder="type a command, or help">
+          <kbd class="dock-kbd" aria-hidden="true">/</kbd>
+        </form>
       </div>
     </div>
-  </footer>
 
-  <div class="mobile-cta" role="navigation" aria-label="Quick actions">
-    <a class="btn btn-primary" href="#projects">View projects</a>
-    <a class="btn btn-ghost" href="https://github.com/joeymiles" rel="noopener noreferrer">GitHub</a>
+    <div class="chin">
+      <span class="chin-plate" aria-hidden="true">MILES · OS-01</span>
+      <span class="chin-links"><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a></span>
+      <span class="chin-power" aria-hidden="true"><span class="power-led"></span>POWER</span>
+    </div>
   </div>
 
-  <script>
-    (function () {
-      var btn = document.getElementById('nav-toggle');
-      var nav = document.getElementById('site-nav');
-      if (!btn || !nav) return;
-      btn.addEventListener('click', function () {
-        var open = nav.classList.toggle('open');
-        btn.setAttribute('aria-expanded', open ? 'true' : 'false');
-      });
-      nav.querySelectorAll('a').forEach(function (a) {
-        a.addEventListener('click', function () {
-          nav.classList.remove('open');
-          btn.setAttribute('aria-expanded', 'false');
-        });
-      });
-    })();
-  </script>
+  <!-- 3. Settings drawer -->
+  <div class="settings-scrim" id="settings-scrim" hidden></div>
+  <aside class="settings-drawer" id="settings-drawer" role="dialog" aria-modal="true" aria-labelledby="settings-title" hidden>
+    <div class="settings-head">
+      <h2 id="settings-title">Settings</h2>
+      <button type="button" class="icon-btn" id="settings-close" aria-label="Close settings">✕</button>
+    </div>
+    <div class="settings-body">
+      <fieldset class="setting">
+        <legend>Accent color</legend>
+        <div class="swatches" id="set-accent" role="group" aria-label="Accent color">
+          <button type="button" class="swatch" data-accent-choice="crimson" aria-pressed="true"><i style="--sw:#e11d2e"></i>Crimson</button>
+          <button type="button" class="swatch" data-accent-choice="steel" aria-pressed="false"><i style="--sw:#5b8fd6"></i>Steel</button>
+          <button type="button" class="swatch" data-accent-choice="amber" aria-pressed="false"><i style="--sw:#e0a030"></i>Amber</button>
+          <button type="button" class="swatch" data-accent-choice="teal" aria-pressed="false"><i style="--sw:#1fa89a"></i>Teal</button>
+          <button type="button" class="swatch" data-accent-choice="mono" aria-pressed="false"><i style="--sw:#9a9a9a"></i>Mono</button>
+        </div>
+      </fieldset>
+
+      <fieldset class="setting">
+        <legend>Mode</legend>
+        <div class="segmented" id="set-mode" role="group" aria-label="Mode">
+          <button type="button" data-mode-choice="dark" aria-pressed="true">Dark</button>
+          <button type="button" data-mode-choice="light" aria-pressed="false">Light</button>
+          <button type="button" data-mode-choice="auto" aria-pressed="false">Auto</button>
+        </div>
+      </fieldset>
+
+      <fieldset class="setting">
+        <legend>Screen FX</legend>
+        <div class="segmented" id="set-fx" role="group" aria-label="Screen FX">
+          <button type="button" data-fx-choice="off" aria-pressed="false">Off</button>
+          <button type="button" data-fx-choice="lite" aria-pressed="true">Lite</button>
+          <button type="button" data-fx-choice="full" aria-pressed="false">Full</button>
+        </div>
+        <p class="setting-hint" id="fx-hint">Lite: a soft glow and a faint grid.</p>
+      </fieldset>
+
+      <div class="setting setting-toggle">
+        <div>
+          <span class="setting-label" id="lbl-sound">Sound effects</span>
+          <p class="setting-hint">Soft clicks and game sounds.</p>
+        </div>
+        <button type="button" class="switch" id="set-sound" role="switch" aria-checked="false" aria-labelledby="lbl-sound"><span></span></button>
+      </div>
+
+      <div class="setting setting-toggle">
+        <div>
+          <span class="setting-label" id="lbl-motion">Reduce motion</span>
+          <p class="setting-hint">Turns off animations and the boot screen.</p>
+        </div>
+        <button type="button" class="switch" id="set-motion" role="switch" aria-checked="false" aria-labelledby="lbl-motion"><span></span></button>
+      </div>
+    </div>
+    <div class="settings-foot">
+      <p class="settings-note">Saved in this browser.</p>
+      <div class="settings-actions">
+        <button type="button" class="btn" id="settings-reboot">Replay boot screen</button>
+        <button type="button" class="btn" id="settings-reset">Reset defaults</button>
+      </div>
+    </div>
+  </aside>
+
+  <div class="toast-stack" id="toast-stack" aria-live="polite"></div>
+
+  <script src="synced.js"></script>
+  <script src="data.js?v=4"></script>
+  <script src="bios.js?v=4"></script>
+  <script src="contraption.js?v=4"></script>
+  <script src="os.js?v=4"></script>
 </body>
 </html>

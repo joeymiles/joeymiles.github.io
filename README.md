@@ -1,20 +1,40 @@
-# joeymiles.github.io
+# Miles OS 1.0
 
-Public portfolio for **Joey Miles** — [https://joeymiles.github.io](https://joeymiles.github.io)
+Joey Miles's portfolio, built as a small retro desktop that runs in the browser:
+[joeymiles.github.io](https://joeymiles.github.io). Plain HTML, CSS and JavaScript on GitHub Pages. No build step.
 
-Evening workshop / PowerShell craft look: ink charcoal, copper accents, Fraunces + IBM Plex Sans. Plain HTML/CSS on GitHub Pages (`.nojekyll`). No build step.
+## Preview it on your computer
 
-## Featured projects
+Open a command window in this folder and run `python -m http.server 8796` (or `py -m http.server 8796`),
+then open <http://127.0.0.1:8796/>. Press Ctrl+C to stop.
 
-- [CS Learning Hub](https://github.com/joeymiles/cs-learning-hub) — Study app, online or offline, for cryptographic services
-- [PSDocling](https://github.com/joeymiles/PSDocling) — PowerShell + Python Docling document conversion
-- [PSNeuron](https://github.com/joeymiles/PSNeuron) — Educational neural net in PowerShell
-- [PSCsvSQLiteORM](https://github.com/joeymiles/PSCsvSQLiteORM) — CSV → SQLite mini-ORM for Windows PowerShell 5.1
+## What each file does
 
-## Local preview
+| Path | What it is |
+| --- | --- |
+| `index.html` | Page structure: boot screen, top bar, dock and Settings. |
+| `styles.css` | All styling, themes, animation and phone layouts. |
+| `data.js` | The words: projects, websites, about, resume, contact email. |
+| `synced.js`, `assets/img/projects/` | Screenshots and licenses copied from the project repositories. Don't edit by hand. |
+| `bios.js` | Boot screen and the ASCII emblem. |
+| `os.js` | Navigation, settings and the command bar. |
+| `contraption.js` | The Contraption Lab game. |
+| `privacy.html`, `terms.html`, `404.html` | Stand-alone pages in the same style. |
+| `tools/` | The screenshot sync script and its list of projects. |
+| `.github/workflows/sync-projects.yml` | Runs the sync every day on GitHub. |
 
-Open `index.html` in a browser, or serve the repo root with any static file server.
+## Updating a project screenshot
 
-## License
+Replace the image in the **project's own repository**, keeping the same file name. That updates its README at once.
+This site picks up the new image, and any license change, within a day. To update it right away, open this repository's
+**Actions** tab, choose **Sync project screenshots**, and press **Run workflow**.
+
+The image each project uses is listed in `tools/sync-config.json`. If an image is moved or renamed, the workflow
+fails and names the project, and the site keeps the last good copy. GitHub pauses scheduled workflows in a public
+repository after 60 days without activity; the Actions tab shows a button to turn it back on.
+
+## Changing the site
+
+After editing `styles.css` or a script, raise its `?v=` number in the HTML files so returning visitors get the new copy.
 
 Site content © Joey Miles. Linked repositories keep their own licenses.

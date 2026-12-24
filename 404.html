@@ -1,13 +1,13 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-mode="dark" data-accent="crimson">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Page not found — Joey Miles</title>
-  <meta name="description" content="That page is not on joeymiles.github.io. Head back to the portfolio home.">
+  <meta name="description" content="That page is not on joeymiles.github.io.">
   <meta name="robots" content="noindex">
   <link rel="canonical" href="https://joeymiles.github.io/404.html">
-  <meta name="theme-color" content="#0c0f14">
+  <meta name="theme-color" content="#0f1013">
   <link rel="icon" href="/assets/img/favicon.ico" sizes="any">
   <link rel="icon" type="image/png" href="/assets/img/favicon.png">
   <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
@@ -17,45 +17,36 @@
   <meta property="og:description" content="That page is not on joeymiles.github.io.">
   <meta property="og:image" content="https://joeymiles.github.io/assets/img/og.png">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Page not found — Joey Miles">
-  <meta name="twitter:description" content="That page is not on joeymiles.github.io.">
-  <meta name="twitter:image" content="https://joeymiles.github.io/assets/img/og.png">
-  <link rel="stylesheet" href="/assets/css/site.css">
+  <script>
+    /* Use the theme chosen in Miles OS. */
+    (function () {
+      try {
+        var s = JSON.parse(localStorage.getItem("miles-os-1-settings") || "{}") || {};
+        var root = document.documentElement;
+        var light = s.mode === "light" || (s.mode === "auto" && window.matchMedia("(prefers-color-scheme: light)").matches);
+        root.setAttribute("data-mode", light ? "light" : "dark");
+        if (["crimson", "steel", "amber", "teal", "mono"].indexOf(s.accent) >= 0) root.setAttribute("data-accent", s.accent);
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="/styles.css?v=4">
 </head>
-<body>
-  <header class="site-header">
-    <div class="wrap header-inner">
-      <a class="brand" href="/">
-        <span class="brand-mark" aria-hidden="true">JM</span>
-        <span>Joey Miles</span>
-      </a>
-      <nav class="nav" aria-label="Primary">
-        <a href="/#projects">Projects</a>
-        <a href="/#about">About</a>
-        <a href="/#connect">Connect</a>
-        <a href="https://github.com/joeymiles" rel="noopener noreferrer">GitHub</a>
-      </nav>
-    </div>
+<body class="doc-page">
+  <header class="topbar">
+    <a class="brand" href="/">
+      <span class="brand-mark" aria-hidden="true">M</span>
+      <span class="brand-name">MILES OS <span class="brand-ver">1.0</span></span>
+    </a>
+    <div class="topbar-right"><a class="btn" href="/">← Home</a></div>
   </header>
-  <main>
-    <div class="wrap not-found">
-      <p class="code" aria-hidden="true">404</p>
+  <main class="doc-main">
+    <article class="card doc-404">
+      <p class="hero-kicker">guest@miles-os $ open page</p>
       <h1>Page not found</h1>
-      <p style="color:var(--muted);max-width:28rem;margin:0.75rem auto 1.5rem;">That URL is not part of this portfolio. The projects and connect links are on the home page.</p>
-      <div class="cta-row" style="justify-content:center;">
-        <a class="btn btn-primary" href="/">Back home</a>
-        <a class="btn btn-ghost" href="/#projects">View projects</a>
-      </div>
-    </div>
+      <p>That address isn’t part of this site. Projects, websites, and contact details are all on the home screen.</p>
+      <div class="card-actions"><a class="btn btn-primary" href="/">Go home</a><a class="btn" href="/#projects">See projects</a></div>
+    </article>
+    <footer class="panel-foot"><span>© Joey Miles</span><span class="panel-foot-links"><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a></span></footer>
   </main>
-  <footer class="site-footer">
-    <div class="wrap footer-inner">
-      <p>© Joey Miles</p>
-      <div class="footer-links">
-        <a href="/privacy.html">Privacy</a>
-        <a href="/terms.html">Terms</a>
-      </div>
-    </div>
-  </footer>
 </body>
 </html>

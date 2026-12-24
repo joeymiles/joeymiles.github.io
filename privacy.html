@@ -1,67 +1,61 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-mode="dark" data-accent="crimson">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Privacy — Joey Miles</title>
-  <meta name="description" content="Privacy notice for joeymiles.github.io — a static portfolio with no analytics cookies.">
+  <meta name="description" content="Privacy notice for joeymiles.github.io, a static portfolio with no analytics or tracking.">
   <link rel="canonical" href="https://joeymiles.github.io/privacy.html">
-  <meta name="theme-color" content="#0c0f14">
+  <meta name="theme-color" content="#0f1013">
   <link rel="icon" href="assets/img/favicon.ico" sizes="any">
   <link rel="icon" type="image/png" href="assets/img/favicon.png">
   <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://joeymiles.github.io/privacy.html">
   <meta property="og:title" content="Privacy — Joey Miles">
-  <meta property="og:description" content="Privacy notice for the Joey Miles portfolio site.">
+  <meta property="og:description" content="Privacy notice for joeymiles.github.io, a static portfolio with no analytics or tracking.">
   <meta property="og:image" content="https://joeymiles.github.io/assets/img/og.png">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Privacy — Joey Miles">
-  <meta name="twitter:description" content="Privacy notice for the Joey Miles portfolio site.">
-  <meta name="twitter:image" content="https://joeymiles.github.io/assets/img/og.png">
-  <link rel="stylesheet" href="assets/css/site.css">
+  <script>
+    /* Use the theme chosen in Miles OS. */
+    (function () {
+      try {
+        var s = JSON.parse(localStorage.getItem("miles-os-1-settings") || "{}") || {};
+        var root = document.documentElement;
+        var light = s.mode === "light" || (s.mode === "auto" && window.matchMedia("(prefers-color-scheme: light)").matches);
+        root.setAttribute("data-mode", light ? "light" : "dark");
+        if (["crimson", "steel", "amber", "teal", "mono"].indexOf(s.accent) >= 0) root.setAttribute("data-accent", s.accent);
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="styles.css?v=4">
 </head>
-<body>
-  <header class="site-header">
-    <div class="wrap header-inner">
-      <a class="brand" href="/">
-        <span class="brand-mark" aria-hidden="true">JM</span>
-        <span>Joey Miles</span>
-      </a>
-      <nav class="nav" aria-label="Primary">
-        <a href="/#projects">Projects</a>
-        <a href="/#about">About</a>
-        <a href="/#connect">Connect</a>
-        <a href="https://github.com/joeymiles" rel="noopener noreferrer">GitHub</a>
-      </nav>
-    </div>
+<body class="doc-page">
+  <header class="topbar">
+    <a class="brand" href="./">
+      <span class="brand-mark" aria-hidden="true">M</span>
+      <span class="brand-name">MILES OS <span class="brand-ver">1.0</span></span>
+    </a>
+    <div class="topbar-right"><a class="btn" href="./">← Home</a></div>
   </header>
-  <main>
-    <div class="wrap page-hero">
-      <h1>Privacy</h1>
-      <p style="color:var(--muted);margin:0;">Short static notice for this portfolio.</p>
-    </div>
-    <div class="wrap prose">
+  <main class="doc-main">
+    <h1>Privacy</h1>
+    <p class="panel-sub">A short notice for this portfolio.</p>
+    <article class="card doc-prose">
       <h2>What this site is</h2>
-      <p>joeymiles.github.io is a static public portfolio hosted on GitHub Pages. It shows project links and connect URLs only.</p>
+      <p>joeymiles.github.io is a static public portfolio hosted on GitHub Pages. It shows projects, links, a resume, contact details, and a small game that runs in your browser.</p>
       <h2>Data collection</h2>
       <p>This site does not use analytics scripts, advertising trackers, or a cookie consent banner. There are no contact forms that submit data to a server operated by this site.</p>
+      <h2>Saved in your browser</h2>
+      <p>Your display and sound settings, and whether the boot screen has played, are saved in your own browser. They are not sent anywhere. Clearing this site’s data in your browser removes them.</p>
       <h2>Hosting</h2>
       <p>GitHub may collect standard web server logs and telemetry as part of serving GitHub Pages. See GitHub’s privacy documentation for how they handle that infrastructure data.</p>
       <h2>External links</h2>
       <p>Links to GitHub repositories and other websites are outside this site’s control. Their privacy practices apply when you leave joeymiles.github.io.</p>
       <h2>Contact</h2>
-      <p>For questions about this portfolio, use public channels on <a href="https://github.com/joeymiles" rel="noopener noreferrer">GitHub</a>.</p>
-    </div>
+      <p>For questions about this portfolio, write to <a href="mailto:support@milestechnologyservices.com">support@milestechnologyservices.com</a>.</p>
+    </article>
+    <footer class="panel-foot"><span>© Joey Miles</span><span class="panel-foot-links"><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a></span></footer>
   </main>
-  <footer class="site-footer">
-    <div class="wrap footer-inner">
-      <p>© Joey Miles</p>
-      <div class="footer-links">
-        <a href="/">Home</a>
-        <a href="/terms.html">Terms</a>
-      </div>
-    </div>
-  </footer>
 </body>
 </html>
