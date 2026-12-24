@@ -455,7 +455,6 @@
       '<div class="about-grid">' +
         '<article class="card about-intro">' +
           '<p class="quote">' + esc(D.TAGLINE) + "</p>" +
-          '<p class="quote quote-accent">' + esc(D.ABOUT_LINE) + "</p>" +
           "<p>" + esc(A.intro) + "</p>" +
           '<div class="doc-actions">' +
             '<button type="button" class="btn" data-copy-about>Copy as text</button>' +
@@ -495,7 +494,7 @@
           '<p class="resume-links"><a href="https://github.com/joeymiles" target="_blank" rel="noopener noreferrer">GitHub ↗</a><span class="link-dot" aria-hidden="true">·</span><a href="https://www.linkedin.com/in/joey-miles-07ba6326" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a></p></div>' +
           '<div class="doc-actions"><button type="button" class="btn" data-copy-resume>Copy as text</button><button type="button" class="btn" data-download-resume>Download .txt</button></div>' +
         "</header>" +
-        '<section class="resume-sec"><h3 class="sec-h">Summary</h3><p class="quote quote-accent">' + esc(D.ABOUT_LINE) + "</p><p>" + esc(R.summary) + "</p></section>" +
+        '<section class="resume-sec"><h3 class="sec-h">Summary</h3><p>' + esc(R.summary) + "</p></section>" +
         '<section class="resume-sec"><h3 class="sec-h">Experience</h3><ol class="exp-list timeline">' + exp + "</ol></section>" +
         '<section class="resume-sec"><h3 class="sec-h">Education</h3><p><strong>' + esc(R.education.degree) + "</strong><br>" + esc(R.education.school) + "</p></section>" +
         '<div class="resume-two">' +

@@ -158,8 +158,6 @@
       "",
       '"' + TAGLINE + '"',
       "",
-      '"' + ABOUT_LINE + '"',
-      "",
       "FOCUS & TOOLS",
       "------------------------------------------------------------",
       "• Core languages: " + ABOUT.languages.join(", "),
@@ -195,7 +193,7 @@
     L.push("  LinkedIn: https://www.linkedin.com/in/joey-miles-07ba6326");
     L.push("==================================================================");
     L.push("", "SUMMARY", "------------------------------------------------------------------");
-    L.push('"' + ABOUT_LINE + '"', "", RESUME.summary);
+    L.push(RESUME.summary);
     L.push("", "EXPERIENCE", "------------------------------------------------------------------");
     RESUME.experience.forEach((e) => {
       L.push(e.role);
