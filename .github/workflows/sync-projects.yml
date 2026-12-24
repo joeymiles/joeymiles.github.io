@@ -51,3 +51,4 @@ jobs:
         run: |
           echo "::error::Some projects could not be synced. See the Sync step for which ones."
           exit 1
+

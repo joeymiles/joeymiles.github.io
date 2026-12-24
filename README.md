@@ -16,3 +16,4 @@ It works on phones and desktops. On a keyboard, press `/` and type `help` for co
 Made with plain HTML, CSS and JavaScript.
 
 © Joey Miles. Linked projects keep their own licenses.
+

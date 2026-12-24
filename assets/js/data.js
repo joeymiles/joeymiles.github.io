@@ -228,3 +228,4 @@
     aboutText, resumeText
   };
 })();
+
