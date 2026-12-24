@@ -12,7 +12,7 @@
       href: "https://github.com/joeymiles/TrafficWatch",
       linkLabel: "View on GitHub",
       shotAlt: "TrafficWatch window with a 3D globe and a list of live connections",
-      summary: "See where your computer is connecting, live, on a 3D globe. It reads connection details only, never their contents, and sends no telemetry."
+      summary: "See where your computer is connecting, live, on a 3D globe. It reads connection details only, never their contents, and sends no telemetry. Works with your local AI agent, such as Claude Code or Codex, if you allow it: just ask what looks suspicious."
     },
     {
       id: "cslearninghub",
@@ -97,7 +97,7 @@
     intro: "I like learning new technologies quickly, then turning what I learn into practical tools people can actually run.",
     languageNotes: [
       { lang: "PowerShell", text: "Automation scripts and document pipelines, from Docling document conversion (PSDocling) to a CSV-to-SQLite mini-ORM (PSCsvSQLiteORM) and a neural-network teaching demo (PSNeuron)." },
-      { lang: "Python", text: "Local-first tools that run on your own computer, like TrafficWatch, a 3D globe of live network connections." },
+      { lang: "Python", text: "Local-first tools that run on your own computer, like TrafficWatch, a 3D globe of live network connections that your local AI agent can check for you." },
       { lang: "TypeScript", text: "Web and study apps, like CS Learning Hub with its animated lessons, mind map, and review quizzes." },
       { lang: "SQL", text: "Data utilities that catalog, join, and migrate tabular data, often paired with PowerShell." }
     ],
