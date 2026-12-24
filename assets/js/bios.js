@@ -171,3 +171,4 @@
     isActive: function () { return isActive; }
   };
 })();
+
