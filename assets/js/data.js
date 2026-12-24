@@ -91,7 +91,6 @@
   ];
 
   const TAGLINE = "Tinkering with ideas, making useful, interesting things. Sharing information and cool stuff.";
-  const ABOUT_LINE = "I build the missing piece when something should work and doesn't. Quiet craft, real systems, shipped.";
 
   const ABOUT = {
     languages: ["PowerShell", "Python", "TypeScript", "SQL"],
@@ -225,7 +224,7 @@
   }
 
   window.MilesData = {
-    PROJECTS, WEBSITES, PROFILES, EMAIL, SECTIONS, TAGLINE, ABOUT_LINE, ABOUT, RESUME,
+    PROJECTS, WEBSITES, PROFILES, EMAIL, SECTIONS, TAGLINE, ABOUT, RESUME,
     aboutText, resumeText
   };
 })();

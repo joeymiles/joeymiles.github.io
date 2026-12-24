@@ -308,7 +308,6 @@
           '<h1 class="hero-title" id="home-title" tabindex="-1">Hey, I\'m Joey</h1></div></div>' +
         '<div class="hero-copy">' +
           '<p class="hero-tagline">' + esc(D.TAGLINE) + "</p>" +
-          '<p class="hero-about">' + esc(D.ABOUT_LINE) + "</p>" +
           pulseHtml() +
           statsHtml() +
         "</div>" +

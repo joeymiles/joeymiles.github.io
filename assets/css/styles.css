@@ -204,7 +204,6 @@ kbd {
 .hero-kicker { margin: 0; font-family: var(--font-mono); font-size: 12px; color: var(--accent); }
 .hero-title { margin: 0; font-size: clamp(30px, 3.6vw, 44px); line-height: 1.05; letter-spacing: -0.02em; outline: none; }
 .hero-tagline { margin: 0; font-size: 17px; line-height: 1.45; color: var(--text); }
-.hero-about { margin: 0; font-size: 14.5px; line-height: 1.5; color: var(--text-2); padding-left: 12px; border-left: 2px solid var(--accent-line, var(--accent)); }
 .menu { display: flex; flex-direction: column; padding: 14px; }
 .menu-head { display: flex; justify-content: space-between; align-items: baseline; padding: 4px 8px 10px; font-family: var(--font-mono); font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.1em; }
 .menu-hint { text-transform: none; letter-spacing: 0; }
