@@ -511,6 +511,31 @@ kbd {
 @keyframes band { 0% { transform: translateX(-75%) skewX(-20deg); } 70%, 100% { transform: translateX(75%) skewX(-20deg); } }
 @keyframes band-hold { 0% { transform: skewX(20deg) translateX(75%); } 70%, 100% { transform: skewX(20deg) translateX(-75%); } }
 
+/* Home scenes: one of five fills the space beside the emblem (scenes.js) */
+.scene { min-width: 0; }
+.scene-art { position: relative; margin: 0; font-family: var(--font-mono); font-weight: 700; font-size: 12px; line-height: 14px; white-space: pre; color: var(--text-2); overflow: hidden; contain: content; user-select: none; }
+.scene-art b { font-weight: 700; color: var(--accent); }
+.scene-art i { font-style: normal; font-weight: 400; color: var(--muted); }
+.scene-ruler { position: absolute; visibility: hidden; }
+.scene-cap { display: flex; gap: 14px; margin: 6px 0 0; font-family: var(--font-mono); font-size: 12px; color: var(--muted); }
+.scene-cap .on { color: var(--accent); }
+.scene-cap button { border: none; background: none; margin: 0; padding: 4px 0; font: inherit; color: var(--accent); cursor: pointer; }
+.scene-cap button:hover { text-decoration: underline; }
+.scene-cap button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.hero-beside .hero-top, .hero-condensed .hero-top { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 18px 26px; align-items: center; }
+.hero-beside .hero-id, .hero-condensed .scene { grid-column: 1 / -1; }
+.hero-condensed .hero-id { gap: 10px; }
+.hero-condensed .hero-title { font-size: clamp(30px, 3.1vw, 40px); }
+.hero-condensed .hero-top { row-gap: 8px; }
+.hero-rolling .hero-top { container-type: inline-size; }
+.hero-rolling .hero-emblem { width: max-content; }
+@media (prefers-reduced-motion: no-preference) {
+  :root:not([data-motion="reduced"]) .hero-rolling .hero-emblem { animation: emblem-slide 16s cubic-bezier(.45, .05, .55, .95) infinite; }
+  :root:not([data-motion="reduced"]) .hero-rolling .emblem { animation: emblem-roll 16s cubic-bezier(.45, .05, .55, .95) infinite; }
+}
+@keyframes emblem-slide { 0%, 12%, 95%, 100% { transform: none; } 45%, 62% { transform: translateX(calc(100cqw - 100%)); } }
+@keyframes emblem-roll { 0%, 12%, 95%, 100% { transform: rotate(0deg); } 45%, 62% { transform: rotate(360deg); } }
+
 /* Top bar: loop pips, breathing route badge & POWER LED */
 .loop-pip { width: 6px; height: 6px; border-radius: 50%; background: var(--line-strong); display: inline-block; transition: background 300ms ease, box-shadow 300ms ease, transform 300ms ease; }
 .loop-pip.is-on { background: var(--accent-line, var(--accent)); box-shadow: 0 0 7px var(--accent-line, var(--accent)); transform: scale(1.25); }
