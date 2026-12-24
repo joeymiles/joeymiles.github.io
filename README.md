@@ -13,13 +13,14 @@ then open <http://127.0.0.1:8796/>. Press Ctrl+C to stop.
 | Path | What it is |
 | --- | --- |
 | `index.html` | Page structure: boot screen, top bar, dock and Settings. |
-| `styles.css` | All styling, themes, animation and phone layouts. |
-| `data.js` | The words: projects, websites, about, resume, contact email. |
-| `synced.js`, `assets/img/projects/` | Screenshots and licenses copied from the project repositories. Don't edit by hand. |
-| `bios.js` | Boot screen and the ASCII emblem. |
-| `os.js` | Navigation, settings and the command bar. |
-| `contraption.js` | The Contraption Lab game. |
+| `assets/css/styles.css` | All styling, themes, animation and phone layouts. |
+| `assets/js/data.js` | The words: projects, websites, about, resume, contact email. |
+| `assets/js/synced.js`, `assets/img/projects/` | Screenshots and licenses copied from the project repositories. Don't edit by hand. |
+| `assets/js/bios.js` | Boot screen and the ASCII emblem. |
+| `assets/js/os.js` | Navigation, settings and the command bar. |
+| `assets/js/contraption.js` | The Contraption Lab game. |
 | `privacy.html`, `terms.html`, `404.html` | Stand-alone pages in the same style. |
+| `robots.txt`, `sitemap.xml`, `.nojekyll` | For search engines and GitHub Pages, which look for them here. |
 | `tools/` | The screenshot sync script and its list of projects. |
 | `.github/workflows/sync-projects.yml` | Runs the sync every day on GitHub. |
 
@@ -35,6 +36,6 @@ repository after 60 days without activity; the Actions tab shows a button to tur
 
 ## Changing the site
 
-After editing `styles.css` or a script, raise its `?v=` number in the HTML files so returning visitors get the new copy.
+After editing the stylesheet or a script, raise its `?v=` number in the HTML files so returning visitors get the new copy.
 
 Site content © Joey Miles. Linked repositories keep their own licenses.

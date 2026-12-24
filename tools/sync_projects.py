@@ -4,7 +4,7 @@
 The project repository is the only place a screenshot is edited. This script
 reads tools/sync-config.json, downloads each screenshot from the repository's
 default branch, writes two WebP sizes to assets/img/projects/, and records the
-sizes, a content hash and the license in synced.js, which the site loads.
+sizes, a content hash and the license in assets/js/synced.js, which the site loads.
 
 Needs Python 3.9+ and Pillow. Run from anywhere: python tools/sync_projects.py
 """
@@ -21,7 +21,7 @@ from PIL import Image
 ROOT = Path(__file__).resolve().parent.parent
 CONFIG = ROOT / "tools" / "sync-config.json"
 IMG_DIR = ROOT / "assets" / "img" / "projects"
-OUT = ROOT / "synced.js"
+OUT = ROOT / "assets" / "js" / "synced.js"
 WIDTHS = (1200, 640)
 PREFIX = "window.MilesSynced = "
 
