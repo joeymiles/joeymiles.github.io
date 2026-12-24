@@ -12,7 +12,7 @@
   const CAPV = 660;
 
   const BALL_TYPES = {
-    bouncy: { r: 10, mass: 1, rest: 0.42, fan: 1.0, fill: "#ef5b4c", dark: "#a52a22", hi: "#ffb3a8", name: "Bouncy Ball" },
+    bouncy: { r: 10, mass: 1, rest: 0.42, fan: 1.0, fill: "#d42020", dark: "#7f1010", hi: "#ff7a70", name: "Bouncy Ball" },
     steel: { r: 12, mass: 4, rest: 0.12, fan: 0.18, fill: "#3b4a6b", dark: "#1c2540", hi: "#8fa0c4", name: "Steel Ball" }
   };
 
@@ -732,7 +732,7 @@
             vy: -Math.random() * 380 - 80,
             rot: Math.random() * Math.PI,
             vr: (Math.random() - 0.5) * 10,
-            c: ["#e11d2e", "#f59e0b", "#16a34a", "#2563eb", "#a855f7", "#facc15"][i % 6],
+            c: ["#d42020", "#f59e0b", "#16a34a", "#2563eb", "#a855f7", "#facc15"][i % 6],
             life: 3
           });
         }
