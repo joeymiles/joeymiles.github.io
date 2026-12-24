@@ -388,11 +388,11 @@
       '<rect x="' + (nd.x - 112) + '" y="' + (nd.y - 17) + '" width="224" height="34" rx="8"/>' +
       '<circle class="hub-dot" cx="' + (nd.left ? nd.x - 99 : nd.x + 99) + '" cy="' + nd.y + '" r="3.5"/>' +
       '<text x="' + (nd.left ? nd.x + 8 : nd.x - 8) + '" y="' + (nd.y + 4.5) + '" text-anchor="middle">' + esc(nd.w.name) + "</text></a>").join("");
-    return '<figure class="hub-map" aria-label="Miles OS linked to ' + n + ' sites and services">' +
+    return '<figure class="hub-map" aria-label="Miles linked to ' + n + ' sites and services">' +
       '<svg viewBox="0 0 ' + W + " " + H + '" role="group" aria-label="Map of ' + n + ' sites and services">' +
       '<g class="hub-links">' + links + "</g>" +
       '<g class="hub-center"><rect x="' + (cx - 72) + '" y="' + (cy - 24) + '" width="144" height="48" rx="10"/>' +
-      '<text x="' + cx + '" y="' + (cy - 2) + '" text-anchor="middle" class="hub-center-t">MILES OS</text>' +
+      '<text x="' + cx + '" y="' + (cy - 2) + '" text-anchor="middle" class="hub-center-t">MILES</text>' +
       '<text x="' + cx + '" y="' + (cy + 14) + '" text-anchor="middle" class="hub-center-s">' + n + " sites &amp; services</text></g>" +
       nodeEls + "</svg></figure>";
   }
@@ -428,7 +428,20 @@
       '<g class="flow-node" style="--i:' + i + '"><circle cx="' + xs[i] + '" cy="' + y + '" r="15"/>' +
       '<text class="flow-num" x="' + xs[i] + '" y="' + (y + 4.5) + '" text-anchor="middle">0' + (i + 1) + "</text>" +
       '<text class="flow-label" x="' + xs[i] + '" y="' + (y + 40) + '" text-anchor="middle">' + st + "</text></g>").join("");
-    const pulse = '<circle class="flow-pulse" r="5" cy="' + y + '" cx="' + xs[0] + '"><animate attributeName="cx" values="' + xs.join(";") + ";" + xs[xs.length - 1] + '" keyTimes="0;0.3;0.6;0.9;1" dur="4.8s" repeatCount="indefinite"/></circle>';
+    // The dot eases from step to step and waits [seconds] at each stop before moving on.
+    const move = 1.3, waits = [0, 0.5, 0.2, 0.5];
+    const total = move * (steps.length - 1) + waits.reduce((a, b) => a + b, 0);
+    const stops = [], times = [];
+    let t = 0;
+    xs.forEach((x, i) => {
+      if (i) t += move;
+      stops.push(x); times.push(t);
+      if (waits[i]) { t += waits[i]; stops.push(x); times.push(t); }
+    });
+    const pulse = '<circle class="flow-pulse" r="5" cy="' + y + '" cx="' + xs[0] + '"><animate attributeName="cx" calcMode="spline" values="' + stops.join(";") +
+      '" keyTimes="' + times.map((v) => +(v / total).toFixed(4)).join(";") +
+      '" keySplines="' + stops.slice(1).map(() => "0.45 0 0.55 1").join(";") +
+      '" dur="' + total.toFixed(1) + 's" repeatCount="indefinite"/></circle>';
     return '<svg class="flow-svg" viewBox="0 0 ' + W + ' 110" role="img" aria-label="Workflow: Ideas, Build, Automate, Ship">' +
       line + nodes + pulse + "</svg>";
   }
