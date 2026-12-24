@@ -6,6 +6,7 @@
 
   const D = window.MilesData;
   const STORE_KEY = "miles-os-1-settings";
+  // "sound" is the game's own Sound button, remembered between visits
   const DEFAULTS = { accent: "crimson", mode: "dark", fx: "lite", sound: false, reduceMotion: false };
   const ACCENTS = ["crimson", "steel", "amber", "teal", "mono"];
   const MODES = ["dark", "light", "auto"];
@@ -88,7 +89,7 @@
   }
 
   function copyText(text, label) {
-    const done = () => { toast("Copied " + (label || "URL")); click("copy"); rippleCopyButtons(); };
+    const done = () => { toast("Copied " + (label || "URL")); rippleCopyButtons(); };
     if (navigator.clipboard && window.isSecureContext) {
       navigator.clipboard.writeText(text).then(done, () => fallbackCopy(text, done));
     } else {
@@ -119,38 +120,6 @@
     setTimeout(() => { t.remove(); }, 2200);
   }
 
-  /* ---------------- sound ---------------- */
-  let audioCtx = null;
-  function tone(freq, dur, type, gain) {
-    if (!settings.sound) return;
-    const AC = window.AudioContext || window.webkitAudioContext;
-    if (!AC) return;
-    try {
-      if (!audioCtx) audioCtx = new AC();
-      if (audioCtx.state === "suspended") audioCtx.resume().catch(() => {});
-      const t = audioCtx.currentTime;
-      const o = audioCtx.createOscillator();
-      const g = audioCtx.createGain();
-      o.type = type || "sine";
-      o.frequency.setValueAtTime(freq, t);
-      g.gain.setValueAtTime(gain || 0.04, t);
-      g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
-      o.connect(g).connect(audioCtx.destination);
-      o.start(t);
-      o.stop(t + dur + 0.02);
-    } catch (e) {}
-  }
-  function click(kind) {
-    if (kind === "copy") tone(880, 0.06, "triangle", 0.035);
-    else if (kind === "toggle") tone(620, 0.05, "square", 0.02);
-    else tone(520, 0.045, "triangle", 0.03);
-  }
-  function bootTone() {
-    if (!settings.sound) return;
-    tone(392, 0.18, "sine", 0.04);
-    setTimeout(() => tone(587, 0.26, "sine", 0.04), 140);
-  }
-
   /* ---------------- settings ---------------- */
   function resolvedMode() {
     return settings.mode === "auto" ? (lightQuery.matches ? "light" : "dark") : settings.mode;
@@ -169,17 +138,15 @@
     $$("[data-accent-choice]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.accentChoice === settings.accent)));
     $$("[data-mode-choice]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.modeChoice === settings.mode)));
     $$("[data-fx-choice]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.fxChoice === settings.fx)));
-    $("#set-sound").setAttribute("aria-checked", String(settings.sound));
     $("#set-motion").setAttribute("aria-checked", String(settings.reduceMotion));
     $("#fx-hint").textContent = FX_HINTS[settings.fx];
     syncGameSound();
   }
 
-  function setSetting(key, value, quiet) {
+  function setSetting(key, value) {
     settings[key] = value;
     saveSettings();
     applySettings();
-    if (!quiet) click("toggle");
   }
 
   let hideTimer = 0;
@@ -191,7 +158,6 @@
     requestAnimationFrame(() => { drawer.classList.add("is-open"); scrim.classList.add("is-open"); });
     $("#device").inert = true;
     $("#settings-close").focus({ preventScroll: true });
-    click();
   }
   function closeSettings(refocus) {
     if (drawer.hidden) return;
@@ -213,14 +179,12 @@
     $$("[data-accent-choice]").forEach((b) => b.addEventListener("click", () => setSetting("accent", b.dataset.accentChoice)));
     $$("[data-mode-choice]").forEach((b) => b.addEventListener("click", () => setSetting("mode", b.dataset.modeChoice)));
     $$("[data-fx-choice]").forEach((b) => b.addEventListener("click", () => setSetting("fx", b.dataset.fxChoice)));
-    $("#set-sound").addEventListener("click", () => setSetting("sound", !settings.sound));
     $("#set-motion").addEventListener("click", () => setSetting("reduceMotion", !settings.reduceMotion));
     $("#settings-reset").addEventListener("click", () => {
       settings = Object.assign({}, DEFAULTS);
       saveSettings();
       applySettings();
       toast("Settings reset to defaults");
-      click("toggle");
     });
     $("#settings-reboot").addEventListener("click", () => { closeSettings(false); reboot(); });
     lightQuery.addEventListener("change", () => { if (settings.mode === "auto") applySettings(); });
@@ -228,7 +192,7 @@
 
   function reboot() {
     unmountGame();
-    navigate("home", { silent: true });
+    navigate("home");
     if (window.MilesBIOS) window.MilesBIOS.reboot();
     if (!window.MilesBIOS || !window.MilesBIOS.isActive()) onBootDone();
   }
@@ -599,7 +563,6 @@
       if (idx >= 0) menuIndex = idx;
       highlightMenu();
     }
-    if (!o.silent) click();
     if (o.focus !== false && booted) {
       const t = id === "home" ? $(".menu-item[data-menu-idx='" + menuIndex + "']") : $(".panel-title");
       if (t && o.focusTarget !== "none") t.focus({ preventScroll: true });
@@ -702,7 +665,7 @@
     "  email                write to me       privacy | terms",
     "  accent <crimson|steel|amber|teal|mono>",
     "  mode <dark|light|auto>   fx <off|lite|full>",
-    "  sound <on|off>       motion <on|off>  (off = reduce motion)",
+    "  motion <on|off>      off = reduce motion",
     "  settings | reboot | whoami | clear"
   ];
 
@@ -769,10 +732,6 @@
       case "fx":
         if (FX.includes(argl)) { setSetting("fx", argl); logLines(["screen fx → " + argl]); }
         else logLines(["usage: fx <off|lite|full>"], "err");
-        return;
-      case "sound":
-        if (argl === "on" || argl === "off") { setSetting("sound", argl === "on"); logLines(["sound effects → " + argl]); }
-        else logLines(["sound effects are " + (settings.sound ? "on" : "off") + ". usage: sound <on|off>"]);
         return;
       case "motion":
         if (argl === "on" || argl === "off") { setSetting("reduceMotion", argl === "off"); logLines(["motion → " + argl + (argl === "off" ? " (reduce motion on)" : "")]); }
@@ -868,7 +827,6 @@
   /* ---------------- boot ---------------- */
   function onBootDone() {
     booted = true;
-    bootTone();
   }
 
   function init() {
@@ -883,7 +841,7 @@
     $$(".loop-word, .loop-pip").forEach((w, i) => w.classList.toggle("is-on", i % 3 === 0));
     setInterval(tickLoop, 1600);
     bindHistory();
-    navigate(panelFromHash(), { silent: true, focus: false, replace: true });
+    navigate(panelFromHash(), { focus: false, replace: true });
     if (window.MilesBIOS) window.MilesBIOS.start();
     else onBootDone();
   }
