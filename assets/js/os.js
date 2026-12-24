@@ -582,6 +582,7 @@
     current = id;
     viewport.innerHTML = RENDER[id]();
     paintEmblems();
+    window.MilesScenes.mount($(".hero", viewport));
     viewport.scrollTop = o.scroll || 0;
     viewport.dataset.panel = id;
     const p = pathFor(id);
