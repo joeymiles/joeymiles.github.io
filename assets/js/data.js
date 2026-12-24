@@ -1,4 +1,4 @@
-/* Miles OS 1.0 — verified public content (projects, websites, about, resume, contact)
+/* Miles OS 1.0 — site content (projects, websites, about, resume, contact)
  * © Joey Miles
  */
 (function () {
