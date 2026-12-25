@@ -591,6 +591,7 @@ kbd {
 .lang-seg-0 { background: var(--accent-line, var(--accent)); }
 .lang-seg-1 { background: color-mix(in srgb, var(--accent-line, var(--accent)) 62%, var(--surface)); }
 .lang-seg-2 { background: color-mix(in srgb, var(--accent-line, var(--accent)) 36%, var(--surface)); }
+.lang-seg-3 { background: color-mix(in srgb, var(--text) 45%, var(--surface)); }
 
 /* Websites: SVG hub map */
 .hub-map { margin: 0 0 14px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 8px 10px; }
@@ -684,7 +685,6 @@ kbd {
 @media (min-width: 1081px) {
   .card-grid-projects { grid-template-columns: repeat(6, minmax(0, 1fr)); }
   .card-grid-projects .card { grid-column: span 2; }
-  .card-grid-projects .card:nth-child(-n+2) { grid-column: span 3; }
 }
 .card-h-gap { margin-top: 10px; }
 

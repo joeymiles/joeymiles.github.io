@@ -25,22 +25,32 @@
       summary: "Learn certificates, PKI, SSH keys, and post-quantum cryptography through animated lessons, a clickable mind map, and quizzes with spaced review. Works online or offline."
     },
     {
+      id: "neuralhub",
+      name: "Neural Network Learning Hub",
+      lang: "JavaScript + C#",
+      href: "https://joeymiles.github.io/Neural-Network-Learning-Hub/",
+      repo: "https://github.com/joeymiles/Neural-Network-Learning-Hub",
+      linkLabel: "Open the app",
+      shotAlt: "Neural Network Learning Hub home page with a drawing of a small network and progress tiles",
+      summary: "A free course on neural networks for beginners, from a single neuron to a car that maps the road. Read a short part, then train a real network right in your browser. Includes exercises, a mind map, and quizzes."
+    },
+    {
       id: "psdocling",
       name: "PSDocling",
       lang: "PowerShell + Python",
       href: "https://github.com/joeymiles/PSDocling",
       linkLabel: "View on GitHub",
-      shotAlt: "PSDocling web interface with a processing queue and export options",
+      shotAlt: "PSDocling web interface with an upload area and a processing queue",
       summary: "Convert PDFs, Office files, and web pages to Markdown, HTML, or JSON on your own computer. Built on Docling, with a web UI and a REST API."
     },
     {
       id: "psneuron",
       name: "PSNeuron",
-      lang: "PowerShell",
+      lang: "PowerShell + C#",
       href: "https://github.com/joeymiles/PSNeuron",
       linkLabel: "View on GitHub",
-      shotAlt: "PSNeuron teaching window with a network diagram, loss chart, and controls",
-      summary: "A small neural network you can watch learn. Step through inputs, weights, and loss in a desktop teaching window, all written in PowerShell."
+      shotAlt: "PSNeuron window with a network diagram, live server readings, a loss chart, and a coach",
+      summary: "Watch a small neural network learn, then take it apart. A Windows desktop app with two beginner courses and a coach that explains each change. Written in PowerShell with a fast C# engine."
     },
     {
       id: "pscsvsqliteorm",
@@ -96,7 +106,7 @@
     languages: ["PowerShell", "Python", "TypeScript", "SQL"],
     intro: "I like learning new technologies quickly, then turning what I learn into practical tools people can actually run.",
     languageNotes: [
-      { lang: "PowerShell", text: "Automation scripts and document pipelines, from Docling document conversion (PSDocling) to a CSV-to-SQLite mini-ORM (PSCsvSQLiteORM) and a neural-network teaching demo (PSNeuron)." },
+      { lang: "PowerShell", text: "Automation scripts and document pipelines, from Docling document conversion (PSDocling) to a CSV-to-SQLite mini-ORM (PSCsvSQLiteORM) and a neural-network teaching app (PSNeuron)." },
       { lang: "Python", text: "Local-first tools that run on your own computer, like TrafficWatch, a 3D globe of live network connections that your local AI agent can check for you." },
       { lang: "TypeScript", text: "Web and study apps, like CS Learning Hub with its animated lessons, mind map, and review quizzes." },
       { lang: "SQL", text: "Data utilities that catalog, join, and migrate tabular data, often paired with PowerShell." }

@@ -12,20 +12,26 @@ window.MilesSynced = {
     "height": 675,
     "license": "MIT"
   },
+  "neuralhub": {
+    "hash": "01c9a54da9",
+    "width": 1200,
+    "height": 675,
+    "license": "MIT"
+  },
   "psdocling": {
-    "hash": "ace83e943a",
+    "hash": "5118485dc7",
     "width": 1200,
     "height": 675,
     "license": "MIT"
   },
   "psneuron": {
-    "hash": "12b53eefb4",
+    "hash": "d3f2dfb8ff",
     "width": 1200,
-    "height": 624,
+    "height": 769,
     "license": "MIT"
   },
   "pscsvsqliteorm": {
-    "hash": "aaf1885f64",
+    "hash": "81f8c7f52d",
     "width": 1200,
     "height": 675,
     "license": "MIT"
