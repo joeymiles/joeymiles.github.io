@@ -7,7 +7,7 @@ window.MilesSynced = {
     "license": "MIT"
   },
   "cslearninghub": {
-    "hash": "38f5c9c7b5",
+    "hash": "ce90feb076",
     "width": 1200,
     "height": 675,
     "license": "MIT"
