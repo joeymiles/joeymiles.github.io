@@ -13,7 +13,7 @@ window.MilesSynced = {
     "license": "MIT"
   },
   "neuralhub": {
-    "hash": "01c9a54da9",
+    "hash": "7ce84e8278",
     "width": 1200,
     "height": 675,
     "license": "MIT"
