@@ -13,7 +13,7 @@ window.MilesSynced = {
     "license": "MIT"
   },
   "neuralhub": {
-    "hash": "7ce84e8278",
+    "hash": "1bbe7a8e32",
     "width": 1200,
     "height": 675,
     "license": "MIT"
@@ -25,7 +25,7 @@ window.MilesSynced = {
     "license": "MIT"
   },
   "psneuron": {
-    "hash": "d3f2dfb8ff",
+    "hash": "923982aeb5",
     "width": 1200,
     "height": 769,
     "license": "MIT"
